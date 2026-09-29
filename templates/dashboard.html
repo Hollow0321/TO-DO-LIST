@@ -1,0 +1,873 @@
+{% extends "index.html" %}
+
+
+{% block menu %}
+
+<div
+    class="offcanvas offcanvas-start"
+    tabindex="-1"
+    id="taskMenu"
+    aria-labelledby="taskMenuLabel"
+>
+
+    <!-- ================= MENU HEADER ================= -->
+
+    <div class="offcanvas-header">
+
+        <div>
+            <h5
+                class="offcanvas-title"
+                id="taskMenuLabel"
+            >
+                My Tasks
+            </h5>
+
+            <small class="text-muted">
+                Stay organized
+            </small>
+        </div>
+
+        <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="offcanvas"
+            aria-label="Close"
+        ></button>
+
+    </div>
+
+
+    <!-- ================= MENU BODY ================= -->
+
+    <div class="offcanvas-body d-flex flex-column">
+
+        <div class="task-menu-list">
+
+            <!-- Dashboard -->
+
+            <a
+                href="/dashboard"
+                class="task-menu-item"
+            >
+                <span class="task-menu-icon">
+                    🏠
+                </span>
+
+                <span>
+                    Dashboard
+                </span>
+            </a>
+
+
+            <!-- Today's Tasks -->
+
+            <a
+                href="#today"
+                class="task-menu-item active"
+            >
+                <span class="task-menu-accent"></span>
+
+                <span class="task-menu-icon">
+                    📅
+                </span>
+
+                <span>
+                    Today's Tasks
+                </span>
+            </a>
+
+
+            <!-- Pending Tasks -->
+
+            <a
+                href="#pending"
+                class="task-menu-item"
+            >
+                <span class="task-menu-accent"></span>
+
+                <span class="task-menu-icon">
+                    ⏳
+                </span>
+
+                <span>
+                    Pending Tasks
+                </span>
+            </a>
+
+
+            <!-- Completed Tasks -->
+
+            <a
+                href="#completed"
+                class="task-menu-item"
+            >
+                <span class="task-menu-accent"></span>
+
+                <span class="task-menu-icon">
+                    ✅
+                </span>
+
+                <span>
+                    Completed Tasks
+                </span>
+            </a>
+
+
+            <!-- All Tasks -->
+
+            <a
+                href="{{ url_for('all_tasks', user_id=user.id) }}"
+                class="task-menu-item"
+            >
+                <span class="task-menu-accent"></span>
+
+                <span class="task-menu-icon">
+                    📋
+                </span>
+
+                <span>
+                    All Tasks
+                </span>
+            </a>
+
+        </div>
+
+
+        <!-- ================= BOTTOM MENU ================= -->
+
+        <div class="mt-auto">
+
+            <hr>
+
+
+            <!-- Settings -->
+
+            <a
+                href="#settings"
+                class="task-menu-item"
+            >
+                <span class="task-menu-icon">
+                    ⚙️
+                </span>
+
+                <span>
+                    Settings
+                </span>
+            </a>
+
+
+            <!-- Logout -->
+
+            <a
+                href="/logout"
+                class="task-menu-item"
+            >
+                <span class="task-menu-icon">
+                    🚪
+                </span>
+
+                <span>
+                    Logout
+                </span>
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock menu %}
+
+
+
+{% block taskbar %}
+
+<li class="nav-item">
+
+    <a
+        class="nav-link active"
+        href="/dashboard"
+    >
+        Dashboard
+    </a>
+
+</li>
+
+
+<li class="nav-item">
+
+    <a
+        class="nav-link"
+        href="#today"
+    >
+        Tasks
+    </a>
+
+</li>
+
+
+<li class="nav-item">
+
+    <a
+        class="nav-link"
+        href="#features"
+    >
+        Features
+    </a>
+
+</li>
+
+
+<li class="nav-item">
+
+    <a
+        class="nav-link"
+        href="#about"
+    >
+        About Us
+    </a>
+
+</li>
+
+
+<li class="nav-item">
+
+    <a
+        class="nav-link"
+        href="#contact"
+    >
+        Contact
+    </a>
+
+</li>
+
+{% endblock taskbar %}
+
+
+
+{% block log_in_out %}
+
+<li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+
+    <a
+        class="login-btn"
+        href="/logout"
+    >
+        Log out
+    </a>
+
+</li>
+
+{% endblock log_in_out %}
+
+
+
+{% block dashboard %}
+
+<div class="dashboard-page">
+
+
+    <!-- ================= DASHBOARD HEADER ================= -->
+
+    <section class="dashboard-header">
+
+        <div>
+
+            <p class="dashboard-label">
+                DASHBOARD
+            </p>
+
+            <h1>
+                {{ greeting }}
+            </h1>
+
+            <p class="dashboard-subtitle">
+                Here's what's happening with your tasks today.
+            </p>
+
+        </div>
+
+
+        <a
+            href="{{ url_for('data') }}"
+            class="add-task-btn"
+        >
+            + Add Task
+        </a>
+
+    </section>
+
+
+
+    <!-- ================= STATISTICS ================= -->
+
+    <section class="stats-container">
+
+
+        <!-- Total Tasks -->
+
+        <div class="stat-card">
+
+            <div class="stat-card-top">
+
+                <span class="stat-title">
+                    Total Tasks
+                </span>
+
+                <span class="stat-icon">
+                    📋
+                </span>
+
+            </div>
+
+            <h2>
+                {{ todos|length }}
+            </h2>
+
+            <p>
+                Tasks created
+            </p>
+
+        </div>
+
+
+
+        <!-- Completed -->
+
+        <div class="stat-card">
+
+            <div class="stat-card-top">
+
+                <span class="stat-title">
+                    Completed
+                </span>
+
+                <span class="stat-icon">
+                    ✓
+                </span>
+
+            </div>
+
+            <h2 id="completed-stat">
+                {{ completed_tasks }}
+            </h2>
+
+            <p>
+                Tasks completed
+            </p>
+
+        </div>
+
+
+
+        <!-- Remaining -->
+
+        <div class="stat-card">
+
+            <div class="stat-card-top">
+
+                <span class="stat-title">
+                    Remaining
+                </span>
+
+                <span class="stat-icon">
+                    ⏳
+                </span>
+
+            </div>
+
+            <h2 id="remaining-stat">
+                {{ remaining_tasks }}
+            </h2>
+
+            <p>
+                Tasks remaining
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= MAIN DASHBOARD ================= -->
+
+    <section class="dashboard-grid">
+
+
+        <!-- ================= TODAY'S TASKS ================= -->
+
+        <div
+            class="dashboard-card tasks-card"
+            id="today"
+        >
+
+            <!-- CARD HEADER -->
+
+            <div class="card-header">
+
+                <div>
+
+                    <p class="card-label">
+                        TODAY
+                    </p>
+
+                    <h2>
+                        Today's Tasks
+                    </h2>
+
+                </div>
+
+
+                <div class="small-buttons">
+
+                    <a
+                        href="{{ url_for('all_tasks', user_id=user.id) }}"
+                        class="small-add-btn"
+                    >
+                        View All →
+                    </a>
+
+
+                    <a
+                        href="{{ url_for('data') }}"
+                        class="small-add-btn"
+                    >
+                        Add +
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================= TODAY'S TASK LIST ================= -->
+
+            <div class="task-list">
+
+                {% for todo in today_todos %}
+
+
+                    <!-- TASK -->
+
+                    <div
+                        class="task-content {% if todo.complete %}completed{% endif %}"
+                    >
+
+
+                        <!-- TITLE + CHECKBOX -->
+
+                        <div class="task-title-row">
+
+
+                            <!-- COMPLETE CHECKBOX -->
+
+                            <form
+                                action="{{ url_for('complete', sno=todo.sno) }}"
+                                method="POST"
+                                class="task-checkbox"
+                            >
+
+                                <input
+                                    type="checkbox"
+                                    id="task-{{ todo.sno }}"
+                                    onchange="this.form.submit()"
+                                    {% if todo.complete %}checked{% endif %}
+                                >
+
+                                <label
+                                    for="task-{{ todo.sno }}"
+                                >
+                                </label>
+
+                            </form>
+
+
+                            <!-- TASK TITLE -->
+
+                            <h3 class="task-title">
+
+                                {{ todo.task }}
+
+                            </h3>
+
+                        </div>
+
+
+
+                        <!-- DESCRIPTION -->
+
+                        {% if todo.description %}
+
+                        <p class="task-description">
+
+                            {{ todo.description }}
+
+                        </p>
+
+                        {% endif %}
+
+
+
+                        <!-- DATE + ACTIONS -->
+
+                        <div class="task-datetime">
+
+
+                            {% if todo.due_date %}
+
+                            <span>
+
+                                📅
+                                {{ todo.due_date.strftime('%Y-%m-%d') }}
+
+                            </span>
+
+                            {% else %}
+
+                            <span>
+
+                                📅 No due date
+
+                            </span>
+
+                            {% endif %}
+
+
+
+                            <!-- ACTION BUTTONS -->
+
+                            <div class="task-actions">
+
+
+                                <a
+                                    href="/update/{{ todo.user_id }}/{{ todo.sno }}"
+                                    class="update-btn"
+                                >
+                                    Update
+                                </a>
+
+
+                                <a
+                                    href="/delete/{{ todo.user_id }}/{{ todo.sno }}"
+                                    class="delete-btn"
+                                >
+                                    Delete
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                {% else %}
+
+
+                    <!-- EMPTY TODAY STATE -->
+
+                    <div class="empty-tasks">
+
+                        <div class="empty-icon">
+                            📋
+                        </div>
+
+                        <h3>
+                            No tasks today
+                        </h3>
+
+                        <p>
+                            You have no tasks scheduled for today.
+                        </p>
+
+                        <a
+                            href="{{ url_for('data') }}"
+                            class="empty-add-btn"
+                        >
+                            + Add Task
+                        </a>
+
+                    </div>
+
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= TASK OVERVIEW ================= -->
+
+        <div
+            class="dashboard-card progress-card"
+            id="progress"
+        >
+
+            <div class="card-header">
+
+                <div>
+
+                    <p class="card-label">
+                        YOUR TASKS
+                    </p>
+
+                    <h2>
+                        Task Overview
+                    </h2>
+
+                </div>
+
+
+                <span class="progress-icon">
+                    📊
+                </span>
+
+            </div>
+
+
+
+            <div class="progress-content">
+
+                <p class="progress-text">
+                    Keep going! Stay consistent with your tasks.
+                </p>
+
+
+                <div class="progress-info">
+
+
+                    <!-- TOTAL -->
+
+                    <span>
+
+                        Total Tasks:
+
+                        <strong>
+                            {{ todos|length }}
+                        </strong>
+
+                    </span>
+
+
+                    <!-- COMPLETED -->
+
+                    <span>
+
+                        Completed:
+
+                        <strong id="completed-count">
+                            {{ completed_tasks }}
+                        </strong>
+
+                    </span>
+
+
+                    <!-- REMAINING -->
+
+                    <span>
+
+                        Remaining:
+
+                        <strong id="remaining-count">
+                            {{ remaining_tasks }}
+                        </strong>
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ================= COMPLETED TASKS ================= -->
+
+    <section
+        class="dashboard-card completed-card"
+        id="completed"
+    >
+
+        <!-- CARD HEADER -->
+
+        <div class="card-header">
+
+            <div>
+
+                <p class="card-label">
+                    COMPLETED
+                </p>
+
+                <h2>
+                    Completed Tasks
+                </h2>
+
+            </div>
+
+
+            <span class="progress-icon">
+                ✅
+            </span>
+
+        </div>
+
+
+
+        <!-- ================= COMPLETED TASK LIST ================= -->
+
+        <div class="task-list">
+
+
+            {% for todo in completed_todos %}
+
+
+                <div class="task-content completed">
+
+
+                    <!-- TITLE + CHECKBOX -->
+
+                    <div class="task-title-row">
+
+
+                        <!-- CHECKBOX -->
+
+                        <form
+                            action="{{ url_for('complete', sno=todo.sno) }}"
+                            method="POST"
+                            class="task-checkbox"
+                        >
+
+                            <input
+                                type="checkbox"
+                                id="completed-{{ todo.sno }}"
+                                checked
+                                onchange="this.form.submit()"
+                            >
+
+                            <label
+                                for="completed-{{ todo.sno }}"
+                            >
+                            </label>
+
+                        </form>
+
+
+                        <!-- TITLE -->
+
+                        <h3 class="task-title">
+
+                            {{ todo.task }}
+
+                        </h3>
+
+                    </div>
+
+
+
+                    <!-- DESCRIPTION -->
+
+                    {% if todo.description %}
+
+                    <p class="task-description">
+
+                        {{ todo.description }}
+
+                    </p>
+
+                    {% endif %}
+
+
+
+                    <!-- DATE + ACTIONS -->
+
+                    <div class="task-datetime">
+
+
+                        {% if todo.due_date %}
+
+                        <span>
+
+                            📅
+                            {{ todo.due_date.strftime('%Y-%m-%d') }}
+
+                        </span>
+
+                        {% else %}
+
+                        <span>
+
+                            📅 No due date
+
+                        </span>
+
+                        {% endif %}
+
+
+
+                        <div class="task-actions">
+
+
+                            <a
+                                href="/update/{{ todo.user_id }}/{{ todo.sno }}"
+                                class="update-btn"
+                            >
+                                Update
+                            </a>
+
+
+                            <a
+                                href="/delete/{{ todo.user_id }}/{{ todo.sno }}"
+                                class="delete-btn"
+                            >
+                                Delete
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            {% else %}
+
+
+                <!-- EMPTY COMPLETED STATE -->
+
+                <div class="empty-tasks">
+
+                    <div class="empty-icon">
+                        🎉
+                    </div>
+
+                    <h3>
+                        No completed tasks
+                    </h3>
+
+                    <p>
+                        Complete a task and it will appear here.
+                    </p>
+
+                </div>
+
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+</div>
+
+
+{% endblock dashboard %}

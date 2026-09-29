@@ -1,0 +1,186 @@
+{% extends 'index.html' %}
+
+{% block home %}
+
+<!-- ================= HOME ================= -->
+    <section
+    id="home"
+    class="hero"
+>
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+
+            <!-- Hero Text -->
+
+            <div class="col-lg-7">
+
+                <p class="welcome-text">
+                    WELCOME TO YOUR PRODUCTIVE SPACE
+                </p>
+
+
+                <h1>
+                    Organize Your Day.
+                    <span>Get Things Done.</span>
+                </h1>
+
+
+                <p class="hero-text">
+
+                    Keep your tasks organized, stay focused, and make
+                    every day more productive with our simple and
+                    easy-to-use To-Do List.
+
+                </p>
+
+
+                <div class="hero-buttons">
+
+                    <a
+                        href="/register"
+                        class="get-started"
+                    >
+                        Get Started
+                    </a>
+
+
+                    <a
+                        href="#about"
+                        class="learn-more"
+                    >
+                        Learn More
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Task Preview Card -->
+
+            <div class="col-lg-5">
+
+                <div class="task-card">
+
+
+                    <div class="task-card-header">
+
+                        <h4>
+                            Today's Tasks
+                        </h4>
+
+                        <span>
+                            ✓
+                        </span>
+
+                    </div>
+
+
+                    <div class="task completed">
+
+                        <div class="check">
+                            ✓
+                        </div>
+
+                        <span>
+                            Finish assignment
+                        </span>
+
+                    </div>
+
+
+                    <div class="task">
+
+                        <div class="check"></div>
+
+                        <span>
+                            Study for tomorrow
+                        </span>
+
+                    </div>
+
+
+                    <div class="task">
+
+                        <div class="check"></div>
+
+                        <span>
+                            Complete project
+                        </span>
+
+                    </div>
+
+
+                    <div class="task">
+
+                        <div class="check"></div>
+
+                        <span>
+                            Read a book
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+{% endblock home %}
+
+
+{% block log_in_out %}
+
+<li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+
+    <a
+        class="login-btn"
+        href="/login"
+    >
+        Log In
+    </a>
+
+</li>
+
+{% endblock log_in_out %}
+
+{% block home_quoto %}
+    <!-- ================= QUOTES ================= -->
+
+<section
+    id="quotes"
+    class="quotes-section"
+>
+
+    <div class="container">
+
+        <div class="quote-content">
+
+            <p class="section-label">
+                A LITTLE MOTIVATION
+            </p>
+
+            <h2>
+                "Great things are accomplished
+                one small step at a time."
+            </h2>
+
+            <p>
+                Start today. Complete one task.
+                Then another.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+{% endblock home_quoto %}

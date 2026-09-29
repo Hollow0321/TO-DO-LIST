@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Tasks</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+    <div class="todo-notepad">
+
+
+        <!-- =========================
+             HEADER
+        ========================== -->
+
+        <div class="notepad-header">
+
+
+            <!-- Back Button -->
+
+            <a
+                href="{{ url_for('dashboard') }}"
+                class="back-btn"
+            >
+                ← Back
+            </a>
+
+
+            <!-- Small Digital Clock -->
+
+            <div class="digital-clock">
+
+                <div id="current-time">
+                    00:00:00
+                </div>
+
+                <div id="current-date">
+                    0000-00-00
+                </div>
+
+            </div>
+
+
+            <!-- Heading -->
+
+            <div
+                class="notepad-heading"
+                style="text-align: center;"
+            >
+
+                <h2>
+                    Tasks
+                </h2>
+
+                <p>
+                    All Tasks in one place.
+                </p>
+
+            </div>
+
+
+            <!-- Task Count -->
+
+            <div class="task-count">
+
+                {{ todos|length }} Tasks
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =========================
+             TASK LIST
+        ========================== -->
+
+        <div class="notepad-body">
+
+
+            {% if todos %}
+
+
+                {% for todo in todos %}
+
+
+                    <!-- =========================
+                         SINGLE TASK
+                    ========================== -->
+
+                    <div
+                        class="notepad-task {% if todo.complete %}completed{% endif %}"
+                    >
+
+
+                        <!-- Task Number -->
+
+                        <div class="task-number">
+
+                            {{ loop.index }}
+
+                        </div>
+
+
+
+                        <!-- =========================
+                             CHECKBOX
+                        ========================== -->
+
+                        <form
+                            action="{{ url_for('complete', sno=todo.sno) }}"
+                            method="POST"
+                            class="task-checkbox"
+                        >
+
+                            <input
+                                type="checkbox"
+                                id="task-{{ todo.sno }}"
+                                {% if todo.complete %}checked{% endif %}
+                                onchange="this.form.submit()"
+                            >
+
+                            <label
+                                for="task-{{ todo.sno }}"
+                            >
+                            </label>
+
+                        </form>
+
+
+
+                        <!-- =========================
+                             TASK CONTENT
+                        ========================== -->
+
+                        <div class="task-content">
+
+
+                            <!-- Title + Priority -->
+
+                            <div class="task-title-row">
+
+
+                                <h3>
+
+                                    {{ todo.task }}
+
+                                </h3>
+
+
+
+                                {% if todo.priority %}
+
+                                    <span
+                                        class="priority {{ todo.priority|lower }}"
+                                    >
+
+                                        {{ todo.priority }}
+
+                                    </span>
+
+                                {% endif %}
+
+
+                            </div>
+
+
+
+                            <!-- Description -->
+
+                            {% if todo.description %}
+
+                                <p class="task-description">
+
+                                    {{ todo.description }}
+
+                                </p>
+
+                            {% endif %}
+
+
+
+                            <!-- Due Date -->
+
+                            {% if todo.due_date %}
+
+                                <span class="task-date">
+
+                                    📅
+                                    {{ todo.due_date.strftime('%Y-%m-%d') }}
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="task-date">
+
+                                    📅 No due date
+
+                                </span>
+
+                            {% endif %}
+
+
+                        </div>
+
+
+
+                        <!-- =========================
+                             ACTIONS
+                        ========================== -->
+
+                        <div class="task-actions">
+
+
+                            <!-- Edit -->
+
+                            <a
+                                href="/update/{{ todo.user_id }}/{{ todo.sno }}"
+                                class="edit-task"
+                            >
+
+                                Edit
+
+                            </a>
+
+
+
+                            <!-- Delete -->
+
+                            <a
+                                href="/delete/{{ todo.user_id }}/{{ todo.sno }}"
+                                class="delete-task"
+                                onclick="return confirm('Delete this task?')"
+                            >
+
+                                Delete
+
+                            </a>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                {% endfor %}
+
+
+
+            {% else %}
+
+
+                <!-- =========================
+                     EMPTY STATE
+                ========================== -->
+
+                <div class="empty-notepad">
+
+
+                    <div class="empty-icon">
+
+                        📝
+
+                    </div>
+
+
+                    <h3>
+
+                        No tasks yet
+
+                    </h3>
+
+
+                    <p>
+
+                        Your notepad is empty.
+                        Add your first task.
+
+                    </p>
+
+
+                </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================
+         DIGITAL CLOCK
+    ========================== -->
+
+    <script>
+
+        function updateClock() {
+
+            const now = new Date();
+
+
+            /* =========================
+               24-HOUR DIGITAL TIME
+            ========================== */
+
+            const time = now.toLocaleTimeString(
+                "en-GB",
+                {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit"
+                }
+            );
+
+
+            /* =========================
+               YYYY-MM-DD DATE
+            ========================== */
+
+            const date = now.toLocaleDateString(
+                "en-CA",
+                {
+                    year: "numeric",
+                    month: "2-digit",
+                    day: "2-digit"
+                }
+            );
+
+
+            /* =========================
+               DISPLAY
+            ========================== */
+
+            document.getElementById(
+                "current-time"
+            ).textContent = time;
+
+
+            document.getElementById(
+                "current-date"
+            ).textContent = date;
+
+        }
+
+
+        /* Run immediately */
+
+        updateClock();
+
+
+        /* Update every second */
+
+        setInterval(
+            updateClock,
+            1000
+        );
+
+    </script>
+
+
+</body>
+
+</html>
