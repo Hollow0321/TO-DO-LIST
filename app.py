@@ -2,12 +2,11 @@ from datetime import datetime
 from flask import Flask, flash,render_template,url_for,request,redirect,session
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_sqlalchemy import SQLAlchemy
-import os
 
 current_date = datetime.now().date()
 app = Flask(__name__)
 
-app.secret_key = os.environ.get("SECRET_KEY")
+app.secret_key = "Mr-Hollow-0321"
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///database.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
