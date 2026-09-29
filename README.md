@@ -7,7 +7,6 @@
 - Mark tasks as completed
 - Due dates
 - Task priorities
-- Task categories
 - Dashboard with task statistics
 - Session-based authentication
 - SQLite database
